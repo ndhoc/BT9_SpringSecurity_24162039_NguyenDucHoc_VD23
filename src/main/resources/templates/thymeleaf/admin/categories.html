@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{thymeleaf/layout}">
+<head><title>Quản lý danh mục</title></head>
+<body><main layout:fragment="content" class="shell content">
+  <div class="page-heading"><div><p class="eyebrow">QUẢN TRỊ / CATEGORY</p><h1>Quản lý danh mục</h1><p class="subtle">Thêm, cập nhật và tìm kiếm các nhóm sản phẩm.</p></div><a class="button" th:href="@{/admin/category/new}">+ Thêm danh mục</a></div>
+  <p class="notice success" th:if="${param.saved != null or param.deleted != null}" role="status">Thao tác thành công.</p>
+  <p class="notice error" th:if="${param.inUse != null}" role="alert">Không thể xóa danh mục đang có sản phẩm.</p>
+  <p class="notice error" th:if="${param.missing != null}" role="alert">Danh mục không tồn tại.</p>
+  <section class="panel">
+    <form class="search-form" method="get" th:action="@{/admin/category}">
+      <label for="q">Tìm theo tên danh mục</label><div><input id="q" type="search" name="q" th:value="${q}" placeholder="Nhập tên danh mục"><button type="submit">Tìm kiếm</button><a th:href="@{/admin/category}">Xóa lọc</a></div>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>Mã</th><th>Tên danh mục</th><th>Ảnh</th><th>Thao tác</th></tr></thead><tbody>
+      <tr th:each="item : ${result.items}"><td th:text="${item.id}">1</td><td class="name" th:text="${item.name}">Tên</td><td>
+        <img class="thumb" th:if="${item.icon != null and !#strings.isEmpty(item.icon)}" th:src="${#strings.startsWith(item.icon, 'https://')} ? ${item.icon} : @{/image(fname=${item.icon})}" th:alt="|Ảnh danh mục ${item.name}|">
+        <span class="subtle" th:unless="${item.icon != null and !#strings.isEmpty(item.icon)}">Chưa có ảnh</span>
+      </td><td class="actions"><a th:href="@{/admin/category/edit(id=${item.id})}">Sửa</a><form method="post" th:action="@{/admin/category/delete}" onsubmit="return confirm('Xóa danh mục này?')"><input type="hidden" name="csrf" th:value="${csrf}"><input type="hidden" name="id" th:value="${item.id}"><button class="text-danger" type="submit">Xóa</button></form></td></tr>
+      <tr th:if="${#lists.isEmpty(result.items)}"><td colspan="4" class="empty">Không tìm thấy danh mục.</td></tr>
+    </tbody></table></div>
+    <div class="page-bottom"><p th:text="|Trang ${result.number} / ${result.totalPages} · ${result.total} danh mục|">Trang</p><nav class="pagination" aria-label="Phân trang"><a th:each="n : ${#numbers.sequence(1, result.totalPages)}" th:href="@{/admin/category(q=${q},page=${n})}" th:text="${n}" th:classappend="${n == result.number} ? 'active'" th:aria-current="${n == result.number} ? 'page' : null">1</a></nav></div>
+  </section>
+</main></body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">Shop 24162039</title>
+  <link rel="stylesheet" th:href="@{/css/category-thymeleaf.css}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" th:href="@{/home}">
+        <img class="brand-logo" width="36" height="36" alt="Ảnh Nguyễn Đức Học"
+             src="https://res.cloudinary.com/djr3qad5v/image/upload/f_auto,q_auto/904269514_29045630235139365_5133494249034172685_n_u6ilz0"
+             th:attr="data-fallback=@{/images/default-avatar.png}"
+             onerror="this.onerror=null;this.src=this.dataset.fallback">
+        <span>Shop<strong>24162039</strong></span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a th:href="@{/home}">Trang chủ</a>
+        <a th:href="@{/products}">Sản phẩm</a>
+        <a th:href="@{/admin/category}" aria-current="page">Danh mục</a>
+      </nav>
+      <a class="author" th:href="@{/profile}" aria-label="Hồ sơ admin">
+        <img width="36" height="36" alt="Ảnh đại diện tài khoản"
+             th:src="${account != null and account.avatar != null and !#strings.isEmpty(account.avatar)} ? ${account.avatar} : @{/images/default-avatar.png}"
+             th:attr="data-fallback=@{/images/default-avatar.png}"
+             onerror="this.onerror=null;this.src=this.dataset.fallback">
+        <span th:text="${account != null} ? ${account.fullName} : 'Admin'">Admin</span>
+      </a>
+    </div>
+  </header>
+  <main class="shell content" layout:fragment="content"></main>
+  <footer class="site-footer">
+    <div class="shell footer-inner"><span>Shop 24162039 · Quản lý danh mục</span><span>Thực hiện: Nguyễn Đức Học · MSSV 24162039</span></div>
+  </footer>
+</body>
+</html>

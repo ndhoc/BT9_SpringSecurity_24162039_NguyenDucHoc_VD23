@@ -19,6 +19,7 @@ import com.nguyenduchoc.bt5.validation.FormValidation.FieldError;
 public class CloudinaryAvatarStorage {
     private static final Logger LOG = Logger.getLogger(CloudinaryAvatarStorage.class.getName());
     private static final String AVATAR_PREFIX = "shop-24162039/profiles/";
+    private static final String CATEGORY_PREFIX = "shop-24162039/categories/";
     private final Cloudinary client;
 
     public record Avatar(String url, String publicId) { }
@@ -28,10 +29,18 @@ public class CloudinaryAvatarStorage {
     }
 
     public Avatar upload(MultipartFile file) throws IOException {
+        return upload(file, AVATAR_PREFIX, "avatar", "ảnh đại diện");
+    }
+
+    public Avatar uploadCategory(MultipartFile file) throws IOException {
+        return upload(file, CATEGORY_PREFIX, "icon", "ảnh danh mục");
+    }
+
+    private Avatar upload(MultipartFile file, String prefix, String field, String label) throws IOException {
         if (file == null || file.isEmpty()) return null;
-        ImageStorage.readUpload(file, "avatar");
-        if (client == null) throw new FieldError("avatar", "Chưa cấu hình Cloudinary để tải ảnh đại diện.");
-        String publicId = AVATAR_PREFIX + UUID.randomUUID();
+        ImageStorage.readUpload(file, field);
+        if (client == null) throw new FieldError(field, "Chưa cấu hình Cloudinary để tải " + label + ".");
+        String publicId = prefix + UUID.randomUUID();
         try (InputStream input = file.getInputStream()) {
             Map<?, ?> result = client.uploader().upload(input.readAllBytes(), ObjectUtils.asMap(
                     "resource_type", "image", "public_id", publicId, "overwrite", false));
@@ -39,15 +48,38 @@ public class CloudinaryAvatarStorage {
             if (secureUrl instanceof String url && publicId.equals(result.get("public_id"))
                     && url.length() <= 255 && isHttpsUrl(url)) return new Avatar(url, publicId);
         } catch (IOException | RuntimeException e) {
-            discard(publicId);
-            throw new FieldError("avatar", "Không tải được ảnh lên Cloudinary. Vui lòng thử lại.");
+            discard(publicId, prefix);
+            throw new FieldError(field, "Không tải được ảnh lên Cloudinary. Vui lòng thử lại.");
         }
-        discard(publicId);
-        throw new FieldError("avatar", "Cloudinary không trả về đường dẫn ảnh hợp lệ.");
+        discard(publicId, prefix);
+        throw new FieldError(field, "Cloudinary không trả về đường dẫn ảnh hợp lệ.");
     }
 
     public void discard(String publicId) {
-        if (client == null || publicId == null || !publicId.startsWith(AVATAR_PREFIX)) return;
+        discard(publicId, AVATAR_PREFIX);
+    }
+
+    public void discardCategory(String publicId) {
+        discard(publicId, CATEGORY_PREFIX);
+    }
+
+    public void discardCategoryUrl(String url) {
+        if (url == null) return;
+        try {
+            URI uri = URI.create(url);
+            if (!"https".equalsIgnoreCase(uri.getScheme()) || !uri.getHost().endsWith(".cloudinary.com")) return;
+            String path = uri.getPath();
+            int start = path.indexOf("/" + CATEGORY_PREFIX);
+            if (start < 0 || !path.endsWith(".png") && !path.endsWith(".jpg") && !path.endsWith(".jpeg")) return;
+            String publicId = path.substring(start + 1, path.lastIndexOf('.'));
+            if (publicId.matches("shop-24162039/categories/[a-f0-9-]{36}")) discardCategory(publicId);
+        } catch (IllegalArgumentException ignored) {
+            // External image URLs are not owned by this application.
+        }
+    }
+
+    private void discard(String publicId, String prefix) {
+        if (client == null || publicId == null || !publicId.startsWith(prefix)) return;
         try {
             client.uploader().destroy(publicId, ObjectUtils.asMap("resource_type", "image", "invalidate", true));
         } catch (IOException | RuntimeException e) {

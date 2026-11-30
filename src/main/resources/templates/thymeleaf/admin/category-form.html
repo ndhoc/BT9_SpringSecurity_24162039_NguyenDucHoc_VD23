@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{thymeleaf/layout}">
+<head><title th:text="${category != null and category.id > 0} ? 'Sửa danh mục' : 'Thêm danh mục'">Danh mục</title></head>
+<body><main layout:fragment="content" class="shell content">
+  <a class="back" th:href="@{/admin/category}">← Danh sách danh mục</a>
+  <section class="panel form-panel"><p class="eyebrow">QUẢN TRỊ / CATEGORY</p><h1 th:text="${category != null and category.id > 0} ? 'Sửa danh mục' : 'Thêm danh mục'">Danh mục</h1>
+    <p class="notice error" th:if="${error != null}" th:text="${error}" role="alert"></p>
+    <form method="post" enctype="multipart/form-data" th:action="@{/admin/category/save}">
+      <input type="hidden" name="csrf" th:value="${csrf}"><input type="hidden" name="id" th:value="${category != null} ? ${category.id} : 0">
+      <label for="name">Tên danh mục <span aria-hidden="true">*</span></label><input id="name" name="name" required maxlength="255" th:value="${category != null} ? ${category.name} : ''">
+      <label for="icon">Đường dẫn ảnh (tùy chọn)</label><input id="icon" name="icon" maxlength="255" th:value="${category != null} ? ${category.icon} : ''" placeholder="https://res.cloudinary.com/…">
+      <label for="iconFile">Tải ảnh lên Cloudinary (tùy chọn)</label><input id="iconFile" type="file" name="iconFile" accept="image/png,image/jpeg"><small>PNG hoặc JPEG, tối đa 5 MB. Ảnh tải lên sẽ thay đường dẫn ở trên.</small>
+      <img class="preview" th:if="${category != null and category.icon != null and !#strings.isEmpty(category.icon)}" th:src="${#strings.startsWith(category.icon, 'https://')} ? ${category.icon} : @{/image(fname=${category.icon})}" alt="Ảnh danh mục hiện tại">
+      <div class="form-actions"><button type="submit">Lưu danh mục</button><a th:href="@{/admin/category}">Hủy</a></div>
+    </form>
+  </section>
+</main></body></html>

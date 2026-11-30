@@ -20,6 +20,7 @@ cloudinary.url=${CLOUDINARY_URL:}
 
 spring.mvc.view.prefix=/WEB-INF/jsp/
 spring.mvc.view.suffix=.jsp
+spring.thymeleaf.view-names=thymeleaf/*
 server.servlet.session.cookie.http-only=true
 server.servlet.session.cookie.same-site=lax
 server.servlet.encoding.charset=UTF-8

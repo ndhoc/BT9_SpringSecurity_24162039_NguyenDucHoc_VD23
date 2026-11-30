@@ -29,7 +29,10 @@
         <a class="category-card" href="${ctx}/products?categoryId=${cate.id}">
           <c:choose>
             <c:when test="${not empty cate.icon}">
-              <c:url value="/image" var="catImage"><c:param name="fname" value="${cate.icon}"/></c:url>
+              <c:choose>
+                <c:when test="${cate.icon.startsWith('https://')}"><c:set var="catImage" value="${cate.icon}"/></c:when>
+                <c:otherwise><c:url value="/image" var="catImage"><c:param name="fname" value="${cate.icon}"/></c:url></c:otherwise>
+              </c:choose>
               <img src="${catImage}" alt="<c:out value='${cate.name}'/>">
             </c:when>
             <c:otherwise><span class="category-avatar"><c:out value="${cate.name.substring(0,1)}"/></span></c:otherwise>

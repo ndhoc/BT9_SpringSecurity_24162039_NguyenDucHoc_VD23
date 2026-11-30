@@ -2,7 +2,12 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <header class="app-header navbar bg-white border-bottom">
   <div class="container-xl app-nav-container">
-    <a class="brand navbar-brand" href="${ctx}/home">Shop<span>24162039</span></a>
+    <a class="brand navbar-brand" href="${ctx}/home">
+      <img class="brand-logo" width="36" height="36" alt="Ảnh Nguyễn Đức Học"
+           src="https://res.cloudinary.com/djr3qad5v/image/upload/f_auto,q_auto/904269514_29045630235139365_5133494249034172685_n_u6ilz0"
+           data-avatar-fallback="${ctx}/images/default-avatar.png">
+      <span class="brand-name">Shop<span>24162039</span></span>
+    </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" hidden>Menu</button>
     <nav class="app-nav nav" id="main-navigation" aria-label="Điều hướng chính">
       <a class="nav-link" href="${ctx}/home">Trang chủ</a>
