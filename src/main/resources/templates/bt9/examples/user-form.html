@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{bt9/examples/layout}">
+<head><title>Người dùng</title></head>
+<body>
+<main class="app-page bt9-page" id="page-content" layout:fragment="content">
+
+    <div class="admin-workspace">
+        <aside th:replace="~{bt9/examples/admin-nav :: nav('users')}"></aside>
+        <div class="admin-main">
+<section class="admin-panel bt9-card">
+        <h1 th:text="${id == null} ? 'Thêm người dùng' : 'Thông tin người dùng'"></h1>
+        <p th:if="${productCount != null}" th:text="|Số sản phẩm: ${productCount}|"></p>
+        <form th:action="@{/admin/users/edit}" th:object="${userForm}" method="post">
+
+        <p th:if="${problem}" class="alert" role="alert" th:text="${problem}"></p>
+        <ul class="alert" th:if="${#fields.hasAnyErrors()}">
+            <li th:each="message : ${#fields.allErrors()}" th:text="${message}"></li>
+        </ul>
+
+            <fieldset th:disabled="${id != null and id == account.id}">
+                <input th:if="${id != null}" type="hidden" name="id" th:value="${id}">
+
+        <label for="username">Tên đăng nhập</label>
+        <input class="form-control" id="username" th:field="*{username}" minlength="3" maxlength="40" required>
+        <label for="email">Email</label>
+        <input class="form-control" id="email" th:field="*{email}" type="email" required>
+        <label for="fullName">Họ và tên</label>
+        <input class="form-control" id="fullName" th:field="*{fullName}" maxlength="120" required>
+
+                <label for="password">Mật khẩu</label>
+                <input class="form-control" id="password" type="password" name="password" minlength="8" maxlength="72" th:required="${id == null}" autocomplete="new-password">
+                <label for="roleName">Vai trò</label>
+                <select class="form-select" id="roleName" th:field="*{roleName}">
+                    <option value="USER">USER</option>
+                    <option value="ADMIN">ADMIN</option>
+                </select>
+                <label class="check"><input class="form-check-input" type="checkbox" th:field="*{enabled}"> Đang hoạt động</label>
+                <button class="btn btn-primary" type="submit">Lưu</button>
+            </fieldset>
+        </form>
+        <p class="auth-footer mb-0"><a th:href="@{/admin/users}">Quay lại</a></p>
+    </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="nav(active)" class="admin-sidebar">
+    <strong>Quản trị cửa hàng</strong>
+    <nav aria-label="Menu quản trị">
+        <a th:href="@{/dashboard}" th:aria-current="${active == 'overview' ? 'page' : null}">Tổng quan</a>
+        <a th:href="@{/admin/products}" th:aria-current="${active == 'products' ? 'page' : null}">Quản lý sản phẩm</a>
+        <a th:href="@{/admin/users}" th:aria-current="${active == 'users' ? 'page' : null}">Quản lý thành viên</a>
+        <a th:href="@{/admin/videos}" th:aria-current="${active == 'videos' ? 'page' : null}">Quản lý video</a>
+        <a class="admin-nav-create" th:href="@{/admin/videos/edit}"
+           th:aria-current="${active == 'video-add' ? 'page' : null}"><span aria-hidden="true">+</span> Thêm video</a>
+    </nav>
+</aside>
+</body>
+</html>

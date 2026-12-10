@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{bt9/examples/layout}">
+<head><title>Sản phẩm</title></head>
+<body>
+<main class="app-page bt9-page" id="page-content" layout:fragment="content">
+
+    <div th:class="${adminMode} ? 'admin-workspace' : null">
+        <th:block th:if="${adminMode}">
+            <aside th:replace="~{bt9/examples/admin-nav :: nav('products')}"></aside>
+        </th:block>
+        <div th:class="${adminMode} ? 'admin-main' : null">
+    <section class="card auth bt9-card" th:class="${adminMode} ? 'admin-panel bt9-card' : 'card auth bt9-card'">
+        <h1 th:text="${id == null} ? 'Thêm sản phẩm' : 'Sửa sản phẩm'"></h1>
+        <form th:action="${adminMode} ? @{/admin/products/edit} : @{/products/edit}" th:object="${productForm}" method="post" enctype="multipart/form-data">
+
+        <p th:if="${problem}" class="alert" role="alert" th:text="${problem}"></p>
+        <ul class="alert" th:if="${#fields.hasAnyErrors()}">
+            <li th:each="message : ${#fields.allErrors()}" th:text="${message}"></li>
+        </ul>
+
+            <input th:if="${id != null}" type="hidden" name="id" th:value="${id}">
+            <label for="name">Tên sản phẩm</label><input class="form-control" id="name" th:field="*{name}" maxlength="120" required>
+            <label for="description">Mô tả</label><textarea class="form-control" id="description" th:field="*{description}" maxlength="500"></textarea>
+            <label for="price">Giá</label><input class="form-control" id="price" th:field="*{price}" type="number" min="0" step="0.01" required>
+            <label for="image">Ảnh</label><input class="form-control" id="image" name="image" type="file" accept="image/png,image/jpeg,image/gif">
+            <button class="btn btn-primary" type="submit">Lưu</button>
+        </form>
+        <p class="auth-footer mb-0"><a th:href="${adminMode} ? @{/admin/products} : @{/products}">Quay lại</a></p>
+    </section>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

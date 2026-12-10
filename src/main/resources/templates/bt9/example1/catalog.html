@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{bt9/example1/layout :: head('Sản phẩm | Shop 24162039')}"></head>
+<body class="app-layout d-flex flex-column min-vh-100">
+<a class="visually-hidden-focusable bt9-skip" href="#page-content">Đến nội dung chính</a>
+<header th:replace="~{bt9/example1/header :: header}"></header>
+<div class="container-xl app-content flex-grow-1">
+<main class="app-page bt9-page" id="page-content">
+    <section th:replace="~{bt9/catalog/parts :: directory}"></section>
+</main>
+</div>
+<footer th:replace="~{bt9/example1/footer :: footer}"></footer>
+</body>
+</html>

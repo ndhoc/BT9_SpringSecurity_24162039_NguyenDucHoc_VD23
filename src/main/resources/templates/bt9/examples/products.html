@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{bt9/examples/layout}">
+<head><title>Sản phẩm của tôi</title></head>
+<body>
+<main class="app-page bt9-page" id="page-content" layout:fragment="content">
+    <section class="card wide bt9-card" aria-labelledby="products-title">
+        <div class="toolbar">
+            <div>
+                <h1 id="products-title">Sản phẩm của tôi</h1>
+                <p class="muted" th:text="|Tổng số sản phẩm: ${count}|"></p>
+            </div>
+            <a class="button" th:href="@{/products/edit}">Thêm sản phẩm</a>
+        </div>
+        <form class="search" th:action="@{/products}" method="get">
+            <label for="q">Tên sản phẩm</label>
+            <input id="q" type="search" name="q" th:value="${q}">
+            <button type="submit">Tìm kiếm</button>
+            <a th:if="${!#strings.isEmpty(q)}" th:href="@{/products}">Xóa lọc</a>
+        </form>
+        <p class="empty-state" th:if="${entries.empty}">Không có sản phẩm phù hợp.</p>
+        <div class="product-grid" th:if="${!entries.empty}">
+            <article class="product-card bt9-product" th:each="product : ${entries}">
+                <div th:if="${product.imageUrl != null}" class="product-media">
+                    <img th:src="${product.imageUrl}" width="240" height="150" alt="" loading="lazy">
+                </div>
+                <div class="product-body">
+                    <h2 class="product-title h5" th:text="${product.name}"></h2>
+                    <p class="price" th:text="|${#numbers.formatDecimal(product.price, 1, 2)} đ|"></p>
+                    <p class="muted" th:if="${!#strings.isEmpty(product.description)}" th:text="${product.description}"></p>
+                    <div class="bt9-form-actions">
+                        <a class="button secondary" th:href="@{/products/edit(id=${product.id})}">Sửa</a>
+                        <form th:action="@{/products/delete}" method="post"
+                              onsubmit="return confirm('Xóa sản phẩm này?')">
+                            <input type="hidden" name="id" th:value="${product.id}">
+                            <button class="btn btn-outline-danger" type="submit">Xóa</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <nav class="pagination" aria-label="Phân trang" th:if="${entries.totalPages > 1}">
+            <a class="button secondary" th:if="${entries.hasPrevious()}"
+               th:href="@{/products(q=${q},page=${entries.number - 1})}">Trang trước</a>
+            <span th:text="|Trang ${entries.number + 1} / ${entries.totalPages}|"></span>
+            <a class="button secondary" th:if="${entries.hasNext()}"
+               th:href="@{/products(q=${q},page=${entries.number + 1})}">Trang sau</a>
+        </nav>
+    </section>
+</main>
+</body>
+</html>

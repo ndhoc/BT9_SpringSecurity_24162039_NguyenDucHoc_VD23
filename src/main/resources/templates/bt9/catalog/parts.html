@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="directory" class="shop-directory" aria-labelledby="catalog-title">
+    <div class="shop-section-heading">
+        <div><h1 id="catalog-title">Sản phẩm</h1><p th:text="|${items.size()} sản phẩm|"></p></div>
+    </div>
+    <form class="shop-filters" method="get" th:action="@{/catalog}">
+        <div class="shop-filter-field">
+            <label for="q">Tên sản phẩm</label>
+            <input id="q" name="q" type="search" class="form-control" th:value="${q}" placeholder="Tìm laptop, điện thoại, sách…">
+        </div>
+        <div class="shop-filter-field">
+            <label for="category">Danh mục</label>
+            <select class="form-select" id="category" name="category">
+                <option value="">Tất cả danh mục</option>
+                <option th:each="category : ${categories}" th:value="${category}" th:text="${category}"
+                        th:selected="${category == selectedCategory}"></option>
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+        <a class="shop-clear" th:if="${!#strings.isEmpty(q) or !#strings.isEmpty(selectedCategory)}"
+           th:href="@{/catalog}">Xóa lọc</a>
+    </form>
+    <div class="shop-empty" th:if="${items.isEmpty()}">
+        <h2>Không tìm thấy sản phẩm phù hợp.</h2>
+        <a th:href="@{/catalog}">Xem toàn bộ sản phẩm</a>
+    </div>
+    <div th:replace="~{bt9/catalog/parts :: cards(${items})}"></div>
+</section>
+<div th:fragment="cards(items)" class="product-grid shop-products" th:unless="${items.isEmpty()}">
+    <article class="product-card" th:each="item : ${items}">
+        <a class="product-media" th:href="@{/catalog/detail(id=${item.id})}" th:aria-label="|Xem ${item.name}|">
+            <img th:replace="~{bt9/catalog/parts :: image(${item})}">
+        </a>
+        <div class="product-body">
+            <p class="shop-product-category" th:if="${item.category != null}" th:text="${item.category}"></p>
+            <h3><a th:href="@{/catalog/detail(id=${item.id})}" th:text="${item.name}"></a></h3>
+            <p class="desc" th:text="${item.description}"></p>
+            <p class="price" th:text="|${#numbers.formatDecimal(item.price, 1, 'POINT', 0, 'COMMA')} đ|"></p>
+        </div>
+    </article>
+</div>
+<section th:fragment="detail" class="shop-detail" aria-labelledby="product-title">
+    <nav class="shop-breadcrumb" aria-label="Đường dẫn">
+        <a th:href="@{/}">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <a th:href="@{/catalog}">Sản phẩm</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" th:text="${product.name}"></span>
+    </nav>
+    <div class="shop-detail-grid">
+        <div class="shop-detail-media"><img th:replace="~{bt9/catalog/parts :: image(${product})}"></div>
+        <div class="shop-detail-info">
+            <p class="shop-product-category" th:if="${product.category != null}" th:text="${product.category}"></p>
+            <h1 id="product-title" th:text="${product.name}"></h1>
+            <p class="shop-detail-price" th:text="|${#numbers.formatDecimal(product.price, 1, 'POINT', 0, 'COMMA')} đ|"></p>
+            <p class="shop-detail-description" th:text="${product.description}"></p>
+            <a class="shop-action shop-action-quiet" th:href="@{/catalog}">← Xem tất cả sản phẩm</a>
+        </div>
+    </div>
+</section>
+<img th:fragment="image(item)" th:if="${item.imageUrl != null}" width="480" height="360" loading="lazy"
+     th:src="${item.isLocalImage()} ? @{${item.imageUrl}} : ${item.imageUrl}" th:alt="${item.name}">
+</body>
+</html>

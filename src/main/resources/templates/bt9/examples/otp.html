@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{bt9/examples/layout}">
+<head><title>Xác nhận OTP</title></head>
+<body>
+<main class="app-page bt9-page" id="page-content" layout:fragment="content">
+
+    <section class="card auth bt9-card">
+        <h1 th:text="${mode == 'forgot-password' ? 'Quên mật khẩu' : (mode == 'verify' ? 'Xác nhận tài khoản' : 'Đặt lại mật khẩu')}"></h1>
+        <p th:if="${problem}" class="alert" role="alert" th:text="${problem}"></p>
+        <form th:action="@{/{path}(path=${mode})}" method="post">
+            <label for="email">Email</label>
+            <input class="form-control" id="email" name="email" type="email" th:value="${email}" maxlength="254" required>
+            <th:block th:if="${mode != 'forgot-password'}">
+                <label for="code">Mã OTP</label>
+                <input class="form-control" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required>
+            </th:block>
+            <th:block th:if="${mode == 'reset-password'}">
+                <label for="password">Mật khẩu mới</label>
+                <input class="form-control" id="password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+            </th:block>
+            <button class="btn btn-primary" type="submit" th:text="${mode == 'forgot-password' ? 'Gửi mã OTP' : 'Xác nhận'}"></button>
+            <button class="btn btn-outline-primary" type="submit" th:if="${mode == 'verify'}" th:formaction="@{/verify/resend}" formnovalidate>Gửi lại mã</button>
+        </form>
+        <p class="auth-footer mb-0"><a th:href="@{/login}">Quay lại</a></p>
+    </section>
+
+</main>
+</body>
+</html>

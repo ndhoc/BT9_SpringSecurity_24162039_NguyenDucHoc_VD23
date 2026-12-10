@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{bt9/examples/layout}">
+<head><title>Quản lý người dùng</title></head>
+<body>
+<main class="app-page bt9-page" id="page-content" layout:fragment="content">
+    <div class="admin-workspace">
+        <aside th:replace="~{bt9/examples/admin-nav :: nav('users')}"></aside>
+        <div class="admin-main">
+<section class="admin-panel bt9-card" aria-labelledby="users-title">
+        <p class="eyebrow">Quản trị</p>
+        <div class="toolbar">
+            <div>
+                <h1 id="users-title">Quản lý người dùng</h1>
+                <p class="muted" th:text="|Tổng số người dùng: ${count}|"></p>
+            </div>
+            <a class="button" th:href="@{/admin/users/edit}">Thêm người dùng</a>
+        </div>
+        <p th:if="${problem}" class="alert" role="alert" th:text="${problem}"></p>
+        <form class="search" th:action="@{/admin/users}" method="get">
+            <label for="q">Tên đăng nhập, email hoặc họ tên</label>
+            <input id="q" type="search" name="q" th:value="${q}">
+            <button type="submit">Tìm kiếm</button>
+            <a th:if="${!#strings.isEmpty(q)}" th:href="@{/admin/users}">Xóa lọc</a>
+        </form>
+        <div class="table-wrap" tabindex="0" aria-label="Danh sách người dùng" role="region">
+            <table>
+                <thead><tr>
+                    <th scope="col">Tên đăng nhập</th><th scope="col">Họ tên</th><th scope="col">Email</th>
+                    <th scope="col">Vai trò</th><th scope="col">Trạng thái</th><th scope="col">Sản phẩm</th>
+                    <th scope="col">Thao tác</th>
+                </tr></thead>
+                <tbody>
+                    <tr th:each="user : ${entries}">
+                        <td th:text="${user.username}"></td>
+                        <td th:text="${user.fullName}"></td>
+                        <td th:text="${user.email}"></td>
+                        <td th:text="${user.roleName}"></td>
+                        <td th:text="${user.enabled} ? 'Đang hoạt động' : 'Chưa kích hoạt'"></td>
+                        <td th:text="${productCounts.getOrDefault(user.id, 0)}"></td>
+                        <td>
+                            <a class="table-action" th:href="@{/admin/users/edit(id=${user.id})}"
+                               th:text="${user.id == account.id} ? 'Xem' : 'Sửa'">Xem</a>
+                            <form th:if="${user.id != account.id}" class="inline m-0" th:action="@{/admin/users/delete}"
+                                  method="post" onsubmit="return confirm('Xóa tài khoản và các sản phẩm của người dùng này?')">
+                                <input type="hidden" name="id" th:value="${user.id}">
+                                <button class="table-action btn btn-link text-danger" type="submit">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${entries.empty}"><td class="empty" colspan="7">Không có tài khoản phù hợp.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="pagination" aria-label="Phân trang" th:if="${entries.totalPages > 1}">
+            <a class="button secondary" th:if="${entries.hasPrevious()}"
+               th:href="@{/admin/users(q=${q},page=${entries.number - 1})}">Trang trước</a>
+            <span th:text="|Trang ${entries.number + 1} / ${entries.totalPages}|"></span>
+            <a class="button secondary" th:if="${entries.hasNext()}"
+               th:href="@{/admin/users(q=${q},page=${entries.number + 1})}">Trang sau</a>
+        </nav>
+    </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

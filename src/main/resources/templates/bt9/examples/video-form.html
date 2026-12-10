@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{bt9/examples/layout}">
+<head><title>Video</title></head>
+<body>
+<main class="app-page bt9-page" id="page-content" layout:fragment="content">
+    <div class="admin-workspace">
+        <aside th:replace="~{bt9/examples/admin-nav :: nav(${id == null ? 'video-add' : 'videos'})}"></aside>
+        <div class="admin-main">
+
+            <section class="admin-panel bt9-card">
+                <h1 th:text="${id == null} ? 'Thêm video' : 'Sửa video'"></h1>
+                <form th:action="@{/admin/videos/edit}" th:object="${videoForm}" method="post" enctype="multipart/form-data">
+                    <p th:if="${problem}" class="alert" role="alert" th:text="${problem}"></p>
+                    <ul class="alert" th:if="${#fields.hasAnyErrors()}"><li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li></ul>
+                    <input type="hidden" th:if="${id != null}" name="id" th:value="${id}">
+                    <label for="title">Tên video</label>
+                    <input id="title" class="form-control" th:field="*{title}" maxlength="150" required>
+                    <label for="description">Mô tả</label>
+                    <textarea id="description" class="form-control" th:field="*{description}" maxlength="500" rows="4"></textarea>
+                    <label for="videoFile" th:text="${id == null} ? 'Tệp video' : 'Thay tệp video'"></label>
+                    <input id="videoFile" name="videoFile" class="form-control" type="file" accept="video/mp4,video/webm,video/ogg" th:required="${id == null}">
+                    <small class="muted">MP4, WebM hoặc OGG, tối đa 50 MB.</small>
+                    <div class="bt9-form-actions"><button class="btn btn-primary" type="submit">Lưu video</button><a th:href="@{/admin/videos}">Quay lại</a></div>
+                </form>
+            </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

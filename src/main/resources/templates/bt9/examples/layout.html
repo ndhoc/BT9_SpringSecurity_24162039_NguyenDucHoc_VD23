@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">Shop 24162039</title>
+
+    <link rel="stylesheet" th:href="@{/templates/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/storefront.css}">
+    <link rel="stylesheet" th:href="@{/css/bt9.css}">
+    <link rel="stylesheet" th:href="@{/css/bt9-admin.css}">
+    <link rel="stylesheet" th:href="@{/css/bt9-refresh.css}">
+    <script th:src="@{/js/bt9-ui.js}" defer></script>
+    <script th:src="@{/js/avatar.js}" defer></script>
+    <script th:src="@{/js/navigation.js}" defer></script>
+</head>
+<body class="app-layout d-flex flex-column min-vh-100">
+<a class="visually-hidden-focusable bt9-skip" href="#page-content">Đến nội dung chính</a>
+<header th:replace="~{bt9/examples/header :: header}"></header>
+<div class="container-xl app-content flex-grow-1">
+<main class="app-page bt9-page" id="page-content" layout:fragment="content"></main>
+</div>
+<footer th:replace="~{bt9/examples/footer :: footer}"></footer>
+</body>
+</html>

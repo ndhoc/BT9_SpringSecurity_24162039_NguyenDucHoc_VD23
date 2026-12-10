@@ -1,0 +1,27 @@
+/* Layout adaptations for the Spring Security exercises. BT5 supplies the storefront styles. */
+.bt9-page { scroll-margin-top: 1rem; }
+.bt9-card { width: 100%; }
+.bt9-card.auth { max-width: 540px; }
+.bt9-card .form-control, .bt9-card .form-select { min-height: 44px; }
+.bt9-card fieldset { display: grid; gap: 10px; min-width: 0; }
+.bt9-card .check .form-check-input { flex: none; }
+.bt9-card .form-check-input[type=checkbox] { padding: 0; }
+.bt9-card .table-wrap { margin-inline: -4px; }
+.bt9-card .table-wrap table { margin: 0; }
+.bt9-card .table-wrap td { overflow-wrap: anywhere; }
+.bt9-card .table-wrap th { white-space: nowrap; }
+.bt9-card .btn { min-height: 44px; }
+.bt9-card .table-action { min-height: 44px; display: inline-flex; align-items: center; }
+.bt9-card .table-action.btn-link { background: none; }
+.bt9-card .pagination { margin-bottom: 0; }
+.bt9-profile { display: grid; gap: 1.25rem; }
+.bt9-profile img { border-radius: 50%; object-fit: cover; }
+.bt9-profile dl { margin: 0; }
+.bt9-form-actions { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
+.bt9-account-info { display: grid; line-height: 1.25; overflow-wrap: anywhere; }
+.bt9-account-info small { color: #475569; }
+.bt9-hero-photo { width: 100%; height: auto; border-radius: 16px; }
+.bt9-product .product-media { display: grid; place-items: center; background: #f1f5f9; min-height: 140px; }
+.bt9-product .product-media img { max-width: 100%; height: 150px; object-fit: contain; }
+.bt9-product form { margin: 0; }
+.bt9-skip:focus { z-index: 5; }

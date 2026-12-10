@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="app-header navbar bt9-header" th:fragment="header">
+    <div class="container-xl app-nav-container">
+        <a class="brand navbar-brand" th:href="@{/}">
+            <span class="shop-mark" aria-hidden="true">S</span>
+            <span class="brand-name">Shop<span>24162039</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" hidden>Menu</button>
+        <nav class="app-nav nav" id="main-navigation" aria-label="Điều hướng chính">
+            <a class="nav-link" th:href="@{/}">Trang chủ</a>
+            <a class="nav-link" th:href="@{/catalog}">Sản phẩm</a>
+            <th:block th:if="${account != null}">
+        <a class="nav-link" th:if="${account.roleName == 'ADMIN'}" th:href="@{/dashboard}">Dashboard</a>
+        <div class="nav-link account-link">
+            <img class="account-avatar" width="36" height="36" alt="" th:src="@{/images/default-avatar.png}">
+            <span class="bt9-account-info">
+                <strong class="account-name" th:text="${account.fullName}">Họ tên</strong>
+                <small><span th:text="${account.email}">Email</span> · <span th:text="${account.roleName}">Vai trò</span></small>
+                    </span>
+                </div>
+                <form class="inline" th:action="@{/logout}" method="post">
+                    <button class="link-button" type="submit">Đăng xuất</button>
+                </form>
+            </th:block>
+            <th:block th:if="${account == null}">
+                <a class="nav-link" th:href="@{/login}">Đăng nhập</a>
+            </th:block>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

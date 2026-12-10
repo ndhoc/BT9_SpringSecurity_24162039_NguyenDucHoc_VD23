@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{bt9/example1/layout :: head('Trang chủ | Shop 24162039')}"></head>
+<body class="app-layout d-flex flex-column min-vh-100">
+<a class="visually-hidden-focusable bt9-skip" href="#page-content">Đến nội dung chính</a>
+<header th:replace="~{bt9/example1/header :: header}"></header>
+<div class="container-xl app-content flex-grow-1">
+<main class="app-page bt9-page" id="page-content">
+    <section class="shop-hero" aria-labelledby="shop-intro">
+        <div class="shop-hero-copy">
+            <h1 id="shop-intro">Công nghệ cho<br class="shop-hero-break"> mỗi ngày.</h1>
+            <p>Laptop, điện thoại và sách công nghệ cho học tập và làm việc.</p>
+            <div class="shop-hero-actions">
+                <a class="shop-action shop-action-primary" th:href="@{/catalog}">Xem sản phẩm <span aria-hidden="true">↗</span></a>
+                <a class="shop-action shop-action-outline" th:if="${account == null}" th:href="@{/login}">Đăng nhập</a>
+                <a class="shop-action shop-action-outline" th:if="${account != null and account.roleName == 'ADMIN'}" th:href="@{/dashboard}">Quản trị</a>
+            </div>
+        </div>
+        <div class="shop-hero-media">
+            <img th:src="@{/images/store-hero.jpg}" width="1200" height="800" alt="Laptop trên bàn làm việc" fetchpriority="high">
+        </div>
+    </section>
+    <nav class="shop-categories" aria-label="Danh mục sản phẩm">
+        <a th:href="@{/catalog(category='Máy tính')}"><span>Máy tính</span><span aria-hidden="true">↗</span></a>
+        <a th:href="@{/catalog(category='Điện thoại')}"><span>Điện thoại</span><span aria-hidden="true">↗</span></a>
+        <a th:href="@{/catalog(category='Sách')}"><span>Sách</span><span aria-hidden="true">↗</span></a>
+    </nav>
+    <section class="shop-featured" aria-labelledby="featured-title">
+        <div class="section-head">
+            <h2 id="featured-title">Sản phẩm nổi bật</h2>
+            <a th:href="@{/catalog}">Xem tất cả <span aria-hidden="true">→</span></a>
+        </div>
+        <div th:replace="~{bt9/catalog/parts :: cards(${featuredProducts})}"></div>
+    </section>
+</main>
+</div>
+<footer th:replace="~{bt9/example1/footer :: footer}"></footer>
+</body>
+</html>

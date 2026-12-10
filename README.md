@@ -1,8 +1,8 @@
-# BT5 Spring Boot 4 – Nguyễn Đức Học (24162039)
+# BT9 Spring Security – Nguyễn Đức Học (24162039)
 
-BT5 dùng Spring Boot 4.0.10, Spring MVC, Java 21 và SQL Server. Các chức năng cũ của BT2 đã được chuyển sang Spring MVC controller, giữ đường dẫn và giao diện JSP/JSTL. Category và User quản lý bằng Spring JDBC. Sáu repository JPA là interface do Spring Data tạo proxy; các truy vấn đặc thù hiện vẫn dùng `JpaConfig` trong default method để giữ nguyên hành vi. Service interface và lớp triển khai nằm trong `service` và `service/impl`.
+Profile bt9 kế thừa BT5, dùng Spring Boot 4.1.1, Spring MVC, Java 21 và SQL Server. Các chức năng cũ của BT2 đã được chuyển sang Spring MVC controller, giữ đường dẫn và giao diện JSP/JSTL. Category và User quản lý bằng Spring JDBC. Sáu repository JPA là interface do Spring Data tạo proxy; các truy vấn đặc thù hiện vẫn dùng `JpaConfig` trong default method để giữ nguyên hành vi. Service interface và lớp triển khai nằm trong `service` và `service/impl`.
 
-Toàn bộ mã Java nằm dưới package `com.nguyenduchoc.bt5` và các package con như `controllers`, `entity`, `repository`, `service`.
+Mã của profile kế thừa nằm dưới package `com.nguyenduchoc.bt9.legacy` và các package con như `controllers`, `entity`, `repository`, `service`.
 
 ## Chức năng
 
@@ -15,13 +15,13 @@ Toàn bộ mã Java nằm dưới package `com.nguyenduchoc.bt5` và các packag
 
 Yêu cầu JDK 21, Maven và SQL Server. Chạy `database/schema.sql`, rồi `database/seed.sql` bằng `sqlcmd -f 65001`; tài khoản mẫu: `admin / 123456`.
 
-Đặt `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` nếu không dùng cấu hình mặc định. Chúng áp dụng cho Spring JDBC, Spring Data JPA và các truy vấn JPA đặc thù. Chạy `mvn clean package`, sau đó `java -jar target/BT5_24162039_NguyenDucHoc-1.0.0.war`, hoặc deploy WAR lên Tomcat 11. Mở `http://localhost:8080/` khi chạy WAR trực tiếp.
+Đặt `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` nếu không dùng cấu hình mặc định. Chúng áp dụng cho Spring JDBC, Spring Data JPA và các truy vấn JPA đặc thù. Chạy `mvn clean package`, sau đó `java -jar target/BT9_SpringSecurity_24162039_NguyenDucHoc-1.0.0.war`, hoặc deploy WAR lên Tomcat 11. Chọn profile `bt9` để mở các panel kế thừa tại `http://localhost:8091/dashboard`. Xem `HUONG_DAN_VI_DU.md` để chạy các ví dụ Spring Security.
 
 Cấu hình SMTP và Cloudinary nằm trong `src/main/resources/application.properties`. Đặt các biến môi trường `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`, `MAIL_AUTH`, `MAIL_STARTTLS`, `MAIL_TIMEOUT` và `CLOUDINARY_URL` khi chạy; không ghi mật khẩu hoặc API secret vào mã nguồn. Nếu `MAIL_HOST` trống, OTP được ghi vào log cục bộ. Nếu `CLOUDINARY_URL` trống, chức năng tải ảnh sẽ báo chưa cấu hình. Biểu mẫu Category hỗ trợ tải PNG/JPEG lên Cloudinary hoặc nhập URL HTTPS. Header JSP và Thymeleaf đặt ảnh sinh viên cạnh chữ Shop24162039; avatar tài khoản vẫn lấy từ hồ sơ của user.
 
 Project không còn lớp `@WebServlet`, `@WebFilter` hay `@WebListener`. Spring MVC xử lý request và `MultipartFile` xử lý upload. Mã nguồn JSP/tag nằm trong `src/main/resources/META-INF/WEB-INF`; Maven đưa chúng vào `/WEB-INF` của WAR và sao chép vào classpath khi chạy từ source để Tomcat biên dịch JSP.
 
-Lớp khởi động là `BT5_24162039_NguyenDucHocApplication.java`, cùng tên project. Mã còn lại nằm trong các package `controllers`, `config`, `dto`, `jdbc`, `validation`, `service`, `repository` và `utils`.
+Lớp khởi động là `BT9_SpringSecurity_24162039_NguyenDucHocApplication.java`, cùng tên project. Mã còn lại nằm trong các package `controllers`, `config`, `dto`, `jdbc`, `validation`, `service`, `repository` và `utils`.
 
 DevTools vẫn là dependency phát triển, nhưng tự khởi động lại được tắt mặc định khi chạy từ source vì `JpaConfig` cũ không tương thích với restart classloader. Có thể bật lại bằng JVM property `-Dspring.devtools.restart.enabled=true` sau khi chuyển hết truy vấn cũ sang Spring Data JPA.
 

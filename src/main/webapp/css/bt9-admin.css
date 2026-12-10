@@ -1,0 +1,62 @@
+.admin-workspace,.account-profile{--ink:#17263c;--sub:#526681;--line:#dde6f0;--blue:#184cc6;color:var(--ink)}
+.admin-workspace{display:grid;grid-template-columns:192px minmax(0,1fr);gap:24px;align-items:start}
+.admin-sidebar,.admin-panel,.admin-metric,.account-profile{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 9px 28px #112c4512}
+.admin-sidebar{padding:18px 12px;position:sticky;top:16px}
+.admin-sidebar strong{display:block;padding:4px 10px 14px}
+.admin-sidebar nav{margin:0;display:grid;gap:4px}
+.admin-sidebar nav a{color:var(--sub);font-weight:650;min-height:44px;display:flex;align-items:center;padding:8px 10px;border-radius:9px}
+.admin-sidebar nav a[aria-current="page"]{color:#1641a9;background:#eaf1ff}
+.admin-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:radial-gradient(ellipse at 95% 0%,#2355ac 0,transparent 60%),#142644;color:white;padding:clamp(22px,4vw,36px);border-radius:20px}
+.admin-hero h1,.admin-panel h1,.account-profile h1{font-size:clamp(1.6rem,4vw,2.25rem);margin:0 0 9px;letter-spacing:-.035em}
+.admin-hero p{margin:0;color:#e6eefc}
+.admin-hero .shop-role{vertical-align:middle;margin-left:6px}
+.admin-primary{background:white;color:#143b96;padding:11px 17px;border-radius:10px;font-weight:750}
+.admin-primary:hover{background:#eef4ff}
+.admin-metrics,.admin-recent{display:grid;gap:16px;margin-top:18px}
+.admin-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.admin-recent{grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-metric{display:grid;gap:5px;padding:17px 20px;color:var(--ink);border-top:3px solid #3163d2}
+.admin-metric:nth-child(2){border-top-color:#328479}
+.admin-metric:nth-child(3){border-top-color:#7452bc}
+.admin-metric:hover{background:#f7faff;text-decoration:none}
+.admin-metric strong{font-size:2rem;line-height:1.1}
+.admin-metric span:first-child{font-weight:700}
+.admin-metric span:last-child{font-size:.88rem;color:var(--blue)}
+.admin-panel,.account-profile{padding:clamp(16px,3vw,25px);min-width:0}
+.admin-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.admin-panel-heading h2{margin:0;font-size:1.13rem}
+.admin-panel-heading p{margin-top:3px;margin-bottom:0}
+.admin-panel-heading a{font-weight:650}
+.admin-recent-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);min-height:47px}
+.admin-recent-row a{flex:1;font-weight:650;overflow-wrap:anywhere}
+.admin-recent-row span{white-space:nowrap;font-size:.85rem;color:var(--sub)}
+.admin-recent-row img,.admin-item img{flex:none;border-radius:8px;background:#f1f5fb;object-fit:contain}
+.admin-empty{color:var(--sub)}
+.admin-search{display:flex;flex-direction:row;align-items:center;gap:8px}
+.admin-search input{max-width:440px}
+.admin-item,.admin-table-actions,.account-fullname{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-table-actions{min-width:95px}
+.admin-table-actions form{margin:0}
+.admin-table-actions button{padding-left:8px}
+.admin-table td{overflow-wrap:anywhere}
+.shop-role{display:inline-flex;align-items:center;border-radius:6px;padding:3px 7px;font-size:.7rem;font-weight:800;letter-spacing:.035em;line-height:1.2}
+.shop-role-admin{background:#e8edff;color:#203a9c}
+.shop-role-user{background:#e4f3ed;color:#1d664d}
+.account-profile{max-width:680px;margin:5px auto 24px}
+.account-identity{display:flex;align-items:center;gap:16px;margin:20px 0 22px;padding:17px;background:#f2f6fe;border-radius:13px}
+.account-identity img{border-radius:50%;object-fit:cover;flex:none}
+.account-fullname strong{font-size:1.23rem}
+.account-identity span{overflow-wrap:anywhere}
+@media(max-width:850px){
+ .admin-workspace{grid-template-columns:minmax(0,1fr);gap:12px}
+ .admin-sidebar{position:static}
+ .admin-sidebar nav{display:flex;flex-wrap:wrap;gap:4px}
+}
+@media(max-width:590px){
+ .admin-metrics,.admin-recent{grid-template-columns:1fr;gap:10px}
+ .admin-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .admin-metric{padding:11px 8px}
+ .admin-metric span:last-child{font-size:.72rem}
+ .admin-metric strong{font-size:1.5rem}
+ .admin-recent-row img{width:37px;height:37px}
+}

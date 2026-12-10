@@ -19,13 +19,13 @@
 
     <persistence-unit name="jpa-hibernate-mysql">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
-        <class>com.nguyenduchoc.bt5.entity.User</class>
-        <class>com.nguyenduchoc.bt5.entity.Category</class>
-        <class>com.nguyenduchoc.bt5.entity.Product</class>
-        <class>com.nguyenduchoc.bt5.entity.RememberToken</class>
-        <class>com.nguyenduchoc.bt5.entity.OtpToken</class>
-        <class>com.nguyenduchoc.bt5.entity.ProfileEmailChange</class>
-        <class>com.nguyenduchoc.bt5.entity.Video</class>
+        <class>com.nguyenduchoc.bt9.legacy.entity.User</class>
+        <class>com.nguyenduchoc.bt9.legacy.entity.Category</class>
+        <class>com.nguyenduchoc.bt9.legacy.entity.Product</class>
+        <class>com.nguyenduchoc.bt9.legacy.entity.RememberToken</class>
+        <class>com.nguyenduchoc.bt9.legacy.entity.OtpToken</class>
+        <class>com.nguyenduchoc.bt9.legacy.entity.ProfileEmailChange</class>
+        <class>com.nguyenduchoc.bt9.legacy.entity.Video</class>
         <properties>
             <property name="jakarta.persistence.jdbc.url"
                       value="jdbc:sqlserver://localhost:1433;encrypt=true;trustServerCertificate=true;databaseName=MVC_24162039" />

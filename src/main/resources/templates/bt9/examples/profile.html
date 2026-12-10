@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{bt9/examples/layout}">
+<head><title>Hồ sơ tài khoản</title></head>
+<body>
+<main class="app-page bt9-page" id="page-content" layout:fragment="content">
+
+    <section class="account-profile" aria-labelledby="profile-title">
+        <h1 id="profile-title">Hồ sơ tài khoản</h1>
+        <div class="account-identity">
+            <img th:src="${account.imageUrl != null} ? ${account.imageUrl} : @{/images/default-avatar.png}"
+                 th:attr="data-avatar-fallback=@{/images/default-avatar.png}" width="80" height="80" alt="Ảnh đại diện">
+            <div>
+                <div class="account-fullname"><strong th:text="${account.fullName}"></strong>
+                    <span class="shop-role" th:classappend="${account.roleName == 'ADMIN'} ? 'shop-role-admin' : 'shop-role-user'"
+                          th:text="${account.roleName}"></span></div>
+                <span th:text="${account.email}"></span>
+            </div>
+        </div>
+        <dl><dt>Username</dt><dd th:text="${account.username}"></dd><dt>Email</dt><dd th:text="${account.email}"></dd></dl>
+        <p th:if="${problem}" class="alert" role="alert" th:text="${problem}"></p>
+        <form th:action="@{/avatar}" method="post" enctype="multipart/form-data">
+            <label for="avatar">Đổi ảnh đại diện</label>
+            <input id="avatar" name="image" type="file" class="form-control" accept="image/png,image/jpeg,image/gif" required>
+            <div><button class="btn btn-primary" type="submit">Lưu ảnh đại diện</button></div>
+        </form>
+    </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{bt9/examples/layout}">
+<head><title>Đăng nhập</title></head>
+<body>
+<main class="app-page bt9-page" id="page-content" layout:fragment="content">
+    <div class="login-shell">
+    <section class="login-panel" aria-labelledby="login-title">
+        <h1 id="login-title">Đăng nhập</h1>
+        <p class="login-intro">Truy cập tài khoản Shop 24162039 của bạn.</p>
+        <p class="alert" role="alert" th:if="${param.error != null}">Tên đăng nhập, email hoặc mật khẩu không đúng.</p>
+        <p class="success" role="status" th:if="${param.logout != null}">Bạn đã đăng xuất.</p>
+        <p class="alert" role="status" th:if="${param.expired != null}">Phiên đã kết thúc do tài khoản đăng nhập ở nơi khác.</p>
+        <p class="success" role="status" th:if="${param.verified != null}">Tài khoản đã được xác nhận.</p>
+        <p class="success" role="status" th:if="${param.reset != null}">Mật khẩu đã được cập nhật.</p>
+        <form th:action="@{/login}" method="post">
+            <label for="username">Tên đăng nhập hoặc email</label>
+            <input id="username" class="form-control" type="text" name="username" autocomplete="username" maxlength="254" required aria-describedby="login-field-hint">
+            <small class="login-hint" id="login-field-hint">Bạn có thể dùng tên đăng nhập hoặc địa chỉ email.</small>
+            <label for="password">Mật khẩu</label>
+            <div class="password-field">
+                <input id="password" class="form-control" type="password" name="password" autocomplete="current-password" required>
+                <button class="password-toggle" type="button" aria-controls="password" data-password-toggle hidden>Hiện<span class="visually-hidden"> mật khẩu</span></button>
+            </div>
+            <button class="btn btn-primary login-submit" type="submit">Đăng nhập</button>
+        </form>
+        <p class="auth-footer" th:if="${exerciseThree}"><a th:href="@{/forgot-password}">Quên mật khẩu?</a></p>
+        <p class="auth-footer" th:if="${exerciseThree}"><span>Chưa có tài khoản?</span> <a th:href="@{/register}">Đăng ký</a></p>
+        <p class="auth-footer mb-0"><a th:href="@{/}">← Về trang chủ</a></p>
+    </section>
+        <figure class="login-visual" aria-hidden="true">
+            <img th:src="@{/images/store-hero.jpg}" width="1200" height="800" alt="">
+        </figure>
+    </div>
+</main>
+</body>
+</html>

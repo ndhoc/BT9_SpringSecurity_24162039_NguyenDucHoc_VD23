@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{bt9/examples/layout}">
+<head><title>Tổng quan quản trị</title></head>
+<body>
+<main class="app-page bt9-page" id="page-content" layout:fragment="content">
+    <div class="admin-workspace">
+        <aside th:replace="~{bt9/examples/admin-nav :: nav('overview')}"></aside>
+        <div class="admin-main">
+
+            <section class="admin-hero" aria-labelledby="dashboard-title">
+                <div>
+                    <h1 id="dashboard-title">Trang quản trị</h1>
+                    <p>Xin chào, <strong th:text="${account.fullName}"></strong>
+                        <span class="shop-role shop-role-admin" th:text="${account.roleName}"></span>
+                    </p>
+                </div>
+                <div class="admin-hero-actions">
+                    <a class="admin-primary" th:href="@{/admin/videos/edit}">+ Thêm video</a>
+                    <a class="admin-quiet" th:href="@{/admin/products/edit}">+ Thêm sản phẩm</a>
+                </div>
+            </section>
+            <div class="admin-metrics">
+                <a th:href="@{/admin/users}" class="admin-metric">
+                    <span>Người dùng</span><strong th:text="${userCount}">0</strong><span>Quản lý thành viên →</span>
+                </a>
+                <a th:href="@{/admin/products}" class="admin-metric">
+                    <span>Sản phẩm</span><strong th:text="${productCount}">0</strong><span>Quản lý sản phẩm →</span>
+                </a>
+                <a th:href="@{/admin/videos}" class="admin-metric">
+                    <span>Video</span><strong th:text="${videoCount}">0</strong><span>Quản lý video →</span>
+                </a>
+            </div>
+            <div class="admin-recent">
+                <section class="admin-panel">
+                    <div class="admin-panel-heading"><h2>Sản phẩm gần đây</h2><a th:href="@{/admin/products}">Xem tất cả</a></div>
+                    <p class="admin-empty" th:if="${recentProducts.isEmpty()}">Chưa có sản phẩm.</p>
+                    <div class="admin-recent-row" th:each="item : ${recentProducts}">
+                        <img th:if="${item.imageUrl != null}" th:src="@{${item.imageUrl}}" width="48" height="48" alt="">
+                        <a th:href="@{/admin/products/edit(id=${item.id})}" th:text="${item.name}"></a>
+                        <span th:text="|${#numbers.formatDecimal(item.price,1,'POINT',0,'COMMA')} đ|"></span>
+                    </div>
+                </section>
+                <section class="admin-panel">
+                    <div class="admin-panel-heading"><h2>Video gần đây</h2><a th:href="@{/admin/videos}">Xem tất cả</a></div>
+                    <p class="admin-empty" th:if="${recentVideos.isEmpty()}">Chưa có video.</p>
+                    <div class="admin-recent-row" th:each="item : ${recentVideos}">
+                        <a th:href="@{/admin/videos/edit(id=${item.id})}" th:text="${item.title}"></a>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </div>
+</main>
+</body>
+</html>

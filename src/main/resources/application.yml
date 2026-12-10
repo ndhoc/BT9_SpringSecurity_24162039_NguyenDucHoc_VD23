@@ -1,0 +1,5 @@
+spring:
+  profiles:
+    default: vi-du-1
+    group:
+      bt5: bt9

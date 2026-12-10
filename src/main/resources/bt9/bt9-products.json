@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "Dell XPS 13",
+    "price": 32990000.0,
+    "imageUrl": "/images/products/dell-xps.png",
+    "description": "Laptop 13 inch, Intel Core Ultra 7, RAM 16GB, SSD 512GB.",
+    "category": "Máy tính"
+  },
+  {
+    "id": 2,
+    "name": "ASUS ROG Strix G16",
+    "price": 28490000.0,
+    "imageUrl": "/images/products/asus-rog.png",
+    "description": "Laptop gaming RTX 4060, màn hình 165Hz, tản nhiệt tốt.",
+    "category": "Máy tính"
+  },
+  {
+    "id": 3,
+    "name": "MacBook Air M3",
+    "price": 27990000.0,
+    "imageUrl": "/images/products/macbook-air.png",
+    "description": "Chip Apple M3, màn hình Liquid Retina 13.6 inch, pin 18 giờ.",
+    "category": "Máy tính"
+  },
+  {
+    "id": 4,
+    "name": "iPhone 15 Pro",
+    "price": 28990000.0,
+    "imageUrl": "/images/products/iphone-15.png",
+    "description": "Khung titan, chip A17 Pro, camera 48MP, USB-C.",
+    "category": "Điện thoại"
+  },
+  {
+    "id": 5,
+    "name": "Samsung Galaxy S24",
+    "price": 22990000.0,
+    "imageUrl": "/images/products/galaxy-s24.png",
+    "description": "Màn hình AMOLED 120Hz, AI Galaxy, pin 4000mAh.",
+    "category": "Điện thoại"
+  },
+  {
+    "id": 6,
+    "name": "Google Pixel 8",
+    "price": 18990000.0,
+    "imageUrl": "/images/products/pixel-8.png",
+    "description": "Camera AI hàng đầu, chip Tensor G3, cập nhật 7 năm.",
+    "category": "Điện thoại"
+  },
+  {
+    "id": 7,
+    "name": "Clean Code",
+    "price": 450000.0,
+    "imageUrl": "/images/products/clean-code.png",
+    "description": "Sách kinh điển về viết mã sạch của Robert C. Martin.",
+    "category": "Sách"
+  },
+  {
+    "id": 8,
+    "name": "Java Căn Bản",
+    "price": 320000.0,
+    "imageUrl": "/images/products/java-co-ban.png",
+    "description": "Giáo trình Java từ cơ bản đến hướng đối tượng.",
+    "category": "Sách"
+  }
+]

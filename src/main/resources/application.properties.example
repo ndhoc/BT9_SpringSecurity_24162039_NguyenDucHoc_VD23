@@ -1,4 +1,4 @@
-spring.application.name=BT5_24162039_NguyenDucHoc
+spring.application.name=BT9_SpringSecurity_24162039_NguyenDucHoc
 # The ${NAME:default} expressions read environment variables at startup.
 spring.datasource.url=${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=MVC_24162039;encrypt=true;trustServerCertificate=true}
 spring.datasource.username=${DB_USERNAME:sa}

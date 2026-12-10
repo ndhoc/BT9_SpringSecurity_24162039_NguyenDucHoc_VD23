@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{bt9/example1/layout :: head('Đăng nhập | Shop 24162039')}"></head>
+<body class="app-layout d-flex flex-column min-vh-100">
+<a class="visually-hidden-focusable bt9-skip" href="#page-content">Đến nội dung chính</a>
+<header th:replace="~{bt9/example1/header :: header}"></header>
+<div class="container-xl app-content flex-grow-1">
+<main class="app-page bt9-page" id="page-content">
+    <div class="login-shell">
+    <section class="login-panel" aria-labelledby="login-title">
+        <h1 id="login-title">Đăng nhập</h1>
+        <p class="login-intro">Truy cập tài khoản Shop 24162039 của bạn.</p>
+        <p class="alert" role="alert" th:if="${param.error != null}">Email hoặc mật khẩu không đúng.</p>
+        <p class="success" role="status" th:if="${param.logout != null}">Bạn đã đăng xuất.</p>
+        <form th:action="@{/login}" method="post">
+            <label for="email">Email</label>
+            <input id="email" class="form-control" type="email" name="email" autocomplete="username" maxlength="254" required aria-describedby="login-field-hint">
+            <small class="login-hint" id="login-field-hint">Nhập email đã dùng để tạo tài khoản.</small>
+            <label for="password">Mật khẩu</label>
+            <div class="password-field">
+                <input id="password" class="form-control" type="password" name="password" autocomplete="current-password" required>
+                <button class="password-toggle" type="button" aria-controls="password" data-password-toggle hidden>Hiện<span class="visually-hidden"> mật khẩu</span></button>
+            </div>
+            <button class="btn btn-primary login-submit" type="submit">Đăng nhập</button>
+        </form>
+        <p class="auth-footer mb-0"><a th:href="@{/}">← Về trang chủ</a></p>
+    </section>
+        <figure class="login-visual" aria-hidden="true">
+            <img th:src="@{/images/store-hero.jpg}" width="1200" height="800" alt="">
+        </figure>
+    </div>
+</main>
+</div>
+<footer th:replace="~{bt9/example1/footer :: footer}"></footer>
+</body>
+</html>
