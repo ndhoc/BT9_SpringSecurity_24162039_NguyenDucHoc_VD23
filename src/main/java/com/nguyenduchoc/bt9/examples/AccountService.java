@@ -47,7 +47,7 @@ public class AccountService {
         if (users.findByEmailIgnoreCase(email).isPresent() || users.findByUsernameIgnoreCase(username).isPresent()) {
             throw new FormProblem("Email hoặc tên đăng nhập đã được sử dụng.");
         }
-        checkPassword(form.password());
+        checkConfirmedPassword(form.password(), form.confirmPassword());
         User user = users.save(new User(username, email, form.fullName().strip(),
                 encoder.encode(form.password()), roles.findByName("USER").orElseThrow(), false));
         issue(user, REGISTER);
@@ -93,9 +93,9 @@ public class AccountService {
     }
 
     @Transactional(noRollbackFor = FormProblem.class)
-    public void verify(String email, String code, String password, boolean registration) {
+    public void verify(String email, String code, String password, String confirmPassword, boolean registration) {
         if (!registration) {
-            checkPassword(password);
+            checkConfirmedPassword(password, confirmPassword);
         }
         User user = users.lockByEmail(email.strip()).filter(account -> account.isEnabled() != registration)
                 .orElseThrow(AccountService::invalidCode);
@@ -113,6 +113,13 @@ public class AccountService {
             user.invalidateSessions();
         }
         tokens.delete(token);
+    }
+
+    private static void checkConfirmedPassword(String password, String confirmPassword) {
+        checkPassword(password);
+        if (!password.equals(confirmPassword)) {
+            throw new FormProblem("Mật khẩu nhập lại không khớp.");
+        }
     }
 
     static void checkPassword(String password) {

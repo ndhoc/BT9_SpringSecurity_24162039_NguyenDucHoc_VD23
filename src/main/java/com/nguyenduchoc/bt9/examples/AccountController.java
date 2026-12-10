@@ -19,7 +19,7 @@ class AccountController {
 
     @GetMapping("/register")
     String register(Model model) {
-        model.addAttribute("registrationForm", new RegistrationForm("", "", "", ""));
+        model.addAttribute("registrationForm", new RegistrationForm("", "", "", "", ""));
         return "bt9/examples/register";
     }
 
@@ -70,10 +70,11 @@ class AccountController {
 
     @PostMapping({"/verify", "/reset-password"})
     String verify(jakarta.servlet.http.HttpServletRequest request, @RequestParam String email,
-            @RequestParam String code, @RequestParam(defaultValue = "") String password, Model model) {
+            @RequestParam String code, @RequestParam(defaultValue = "") String password,
+            @RequestParam(defaultValue = "") String confirmPassword, Model model) {
         boolean registration = request.getServletPath().equals("/verify");
         try {
-            accounts.verify(email, code, password, registration);
+            accounts.verify(email, code, password, confirmPassword, registration);
         } catch (FormProblem ex) {
             model.addAttribute("problem", ex.getMessage());
             model.addAttribute("email", email);

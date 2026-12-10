@@ -11,5 +11,6 @@ public interface UserMapper {
 
     @Mapping(target = "role", ignore = true)
     @Mapping(target = "password", ignore = true)
+    @Mapping(target = "products", ignore = true)
     void update(UserForm form, @MappingTarget User user);
 }

@@ -18,6 +18,8 @@
             <th:block th:if="${mode == 'reset-password'}">
                 <label for="password">Mật khẩu mới</label>
                 <input class="form-control" id="password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                <label for="confirmPassword">Nhập lại mật khẩu mới</label>
+                <input class="form-control" id="confirmPassword" name="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
             </th:block>
             <button class="btn btn-primary" type="submit" th:text="${mode == 'forgot-password' ? 'Gửi mã OTP' : 'Xác nhận'}"></button>
             <button class="btn btn-outline-primary" type="submit" th:if="${mode == 'verify'}" th:formaction="@{/verify/resend}" formnovalidate>Gửi lại mã</button>

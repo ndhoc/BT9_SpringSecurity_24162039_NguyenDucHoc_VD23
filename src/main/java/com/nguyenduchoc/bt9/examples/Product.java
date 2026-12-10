@@ -1,5 +1,8 @@
 package com.nguyenduchoc.bt9.examples;
 
+import java.time.Instant;
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.Nationalized;
 
 
@@ -10,6 +13,10 @@ import jakarta.persistence.*;
 public class Product {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @CreationTimestamp
+    @ColumnDefault("CURRENT_TIMESTAMP")
+    @Column(nullable = false, updatable = false)
+    private Instant createdAt;
     @Column(nullable = false, length = 120)
     @Nationalized
     private String name;
@@ -27,6 +34,7 @@ public class Product {
     private User owner;
 
     public Long getId() { return id; }
+    public Instant getCreatedAt() { return createdAt; }
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
     public String getDescription() { return description; }

@@ -1,5 +1,7 @@
 package com.nguyenduchoc.bt9.examples;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.hibernate.annotations.Nationalized;
 
 import jakarta.persistence.Column;
@@ -10,6 +12,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -47,6 +50,9 @@ public class User {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "role_id", nullable = false)
     private Role role;
+
+    @OneToMany(mappedBy = "owner")
+    private List<Product> products = new ArrayList<>();
 
     protected User() {
     }
@@ -89,6 +95,8 @@ public class User {
     public boolean isEnabled() {
         return enabled;
     }
+
+    public List<Product> getProducts() { return products; }
 
     public Role getRole() {
         return role;

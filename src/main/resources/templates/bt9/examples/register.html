@@ -23,6 +23,8 @@
 
             <label for="password">Mật khẩu</label>
             <input class="form-control" id="password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+            <label for="confirmPassword">Nhập lại mật khẩu</label>
+            <input class="form-control" id="confirmPassword" name="confirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
             <button class="btn btn-primary" type="submit">Gửi mã OTP</button>
         </form>
         <p><a th:href="@{/verify}">Đã có tài khoản chờ xác nhận?</a></p>
